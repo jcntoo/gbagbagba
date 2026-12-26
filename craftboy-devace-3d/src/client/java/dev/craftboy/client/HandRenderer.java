@@ -16,6 +16,9 @@ import net.minecraft.world.entity.HumanoidArm;
 
 /** Sostiene la consola igual que se sostiene un mapa. */
 public final class HandRenderer {
+	/** Súbelo si las manos quedan por encima de la consola; bájalo si la consola flota. */
+	private static final float HOLD_DROP = 0.17f;
+
 	/** Devuelve true si ha dibujado la consola en lugar del objeto normal. */
 	public static boolean render(PlayerRenderState playerState, PoseStack poses, SubmitNodeCollector collector, InteractionHand hand) {
 		Minecraft minecraft = Minecraft.getInstance();
@@ -35,7 +38,7 @@ public final class HandRenderer {
 		if (twoHands) {
 			float t = Math.clamp(1 - player.getViewXRot(partial) / 45f + 0.1f, 0f, 1f);
 			float tilt = -Mth.cos(t * Mth.PI) * 0.5f + 0.5f;
-			poses.translate(0, 0.04f - tilt * 0.5f + zoom * 0.02f, -0.72f + zoom * 0.1f);
+			poses.translate(0, 0.04f - tilt * 0.5f + zoom * 0.1f, -0.72f + zoom * 0.1f);
 			poses.rotateDegrees(Axis.XP, tilt * -85);
 			if (!avatar.isInvisible) {
 				poses.pushPose();
@@ -49,8 +52,9 @@ public final class HandRenderer {
 			float side = right ? 1 : -1;
 			poses.translate(side * 0.42f * (1 - zoom), -0.3f * (1 - zoom), -0.72f);
 		}
+		if (twoHands) poses.translate(0, -HOLD_DROP, 0); // baja solo la consola, hasta las manos
 		poses.rotateDegrees(Axis.XP, 180);
-		float size = (twoHands ? 0.74f : 0.42f + 0.3f * zoom) / 440f;
+		float size = (twoHands ? 0.77f : 0.42f + 0.3f * zoom) / 440f;
 		poses.scale(size, size, size);
 		poses.translate(-220, -115, 0);
 		ConsoleModel.submit(poses, collector, light);
