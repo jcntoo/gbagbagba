@@ -1,0 +1,18 @@
+{
+  "item.craftboy.craftboy_devace": "CraftBoy Devace",
+  "key.category.craftboy.controls": "CraftBoy Devace",
+  "key.craftboy.a": "A",
+  "key.craftboy.b": "B",
+  "key.craftboy.l": "L",
+  "key.craftboy.r": "R",
+  "key.craftboy.start": "Start",
+  "key.craftboy.select": "Select",
+  "key.craftboy.up": "Arriba",
+  "key.craftboy.down": "Abajo",
+  "key.craftboy.left": "Izquierda",
+  "key.craftboy.right": "Derecha",
+  "key.craftboy.save": "Guardar estado",
+  "key.craftboy.load": "Cargar estado",
+  "key.craftboy.menu": "Menú de juegos",
+  "key.craftboy.exit": "Salir del enfoque"
+}
