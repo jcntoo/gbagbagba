@@ -33,7 +33,7 @@ public final class HandRenderer {
 
 		poses.pushPose();
 		if (twoHands) {
-			float t = Mth.clamp(1 - player.getViewXRot(partial) / 45f + 0.1f, 0, 1);
+			float t = Math.clamp(1 - player.getViewXRot(partial) / 45f + 0.1f, 0f, 1f);
 			float tilt = -Mth.cos(t * Mth.PI) * 0.5f + 0.5f;
 			poses.translate(0, 0.04f - tilt * 0.5f + zoom * 0.02f, -0.72f + zoom * 0.1f);
 			poses.rotateDegrees(Axis.XP, tilt * -85);
